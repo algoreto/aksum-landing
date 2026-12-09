@@ -17,14 +17,22 @@ pieces redrawn in code.
 - **Colour**: paper `#F3F2EE`, ink `#151513`, muted `#55544F`, faint `#8B8A84`, lines `#C9C7BF`,
   band `#E9E6DC`, one accent: bottle green `#1E5A45` (deep `#0F2A24`). No other accent.
 - **Shapes**: 5 px radius on buttons, 8 px on panels, 1 px lines. No gradients on surfaces, no glows.
-- **Isometric pieces** (`lib/iso.ts`, `components/iso/shapes.tsx`): boxes and stelae generated from grid
-  coordinates as inline SVG, three flat faces each, 1.1 px stroke. Stone and paper tones plus green for
-  the one thing that matters in each drawing. Motion is slow and looping (drop, bob, slide, packets
-  along a route) and stops with `prefers-reduced-motion`.
+- **Isometric illustrations** (`lib/iso-kit.ts`, scenes in `lib/iso-map.ts` and `lib/iso-pillars.ts`):
+  inline SVG generated from grid coordinates, three flat faces per box, 1 px ink stroke, on a dotted
+  round plate. Every object must be recognisable without knowing the brand story: a meeting screen, a
+  document stack, a person, a building, a flag, a calendar, a report. No stelae or other symbols that
+  need explaining. Aksum's logo sits in the middle of the map.
+- **Illustration colour**: inside illustrations only, each entity type has its own muted colour (person
+  ochre `#C08A35`, company green `#1E5A45`, organization slate `#5B6FA8`, project clay `#C66B44`,
+  country teal `#3E8E8A`, event plum `#8A5FA0`). The rest of the page keeps the single green accent.
+- **The map** ("How it works"): one entity of each type on a ring around Aksum, a typed card per entity,
+  a verb on every relation, and four clickable steps (capture, connect, retrieve, activate) that play
+  on a loop while in view. Names and verbs come from the product's demo graph. Motion stops with
+  `prefers-reduced-motion`.
 - **Copy** lives in `lib/i18n/dictionaries/{en,es}.ts`. Reuse it; do not invent client facts.
 - **Footer**: legal links, "Made by algoreto" and the oversized serif wordmark.
 
 ## Page
 
-Hero (painting) · tools band · three pillars with isometric glyphs · "How it works" isometric scene with
-the four phases · who it is built for · FAQ · closing panel (painting) · footer.
+Hero (painting) · tools band · three pillars with isometric glyphs · "How it works" entity map with
+the four steps · who it is built for · FAQ · closing panel (painting) · footer.
