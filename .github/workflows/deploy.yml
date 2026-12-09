@@ -1,0 +1,43 @@
+name: Deploy to Vercel
+
+# The Vercel project (sovereign-landing, serves aksum.ai) is not Git-connected to this
+# repo, so production deploys run from here with the Vercel CLI.
+# Needs the repository secret VERCEL_TOKEN.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  VERCEL_ORG_ID: team_zFoSqThJBGxGOE5e9ziaJsQt
+  VERCEL_PROJECT_ID: prj_plerNoOR3FP9VmKSPzjmWvWWKj8T
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check the token is configured
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Repository secret VERCEL_TOKEN is missing (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+      - run: npm install --global vercel@68.0.0
+      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
