@@ -1,17 +1,20 @@
-# Design: "Highlands" (Tierras altas)
+# Design: "The port" (El puerto)
 
-Direction chosen by Carlos on 2026-12-09: variant A (midday) with the footer of variant C.
+Direction chosen by Carlos on 2026-12-09.
 
 ## Idea
 
-Aksum is named after the ancient city of carved stelae. The site borrows that world: an oil painting of
-a highland plateau with stelae that dissolves into pixels (old memory turning into data), and stone
-pieces redrawn in code.
+Aksum grew out of a publisher that interviews companies in emerging markets. The site opens and closes
+on that world: a painted port city, alive (subtle video), whose edge breaks into squares onto the paper.
+The squares are the signature: picture turning into data. Reuse them, sparingly, wherever a mark is needed.
 
 ## Rules
 
-- **Paintings only in the hero and the closing panel.** Everything else is designed in code. Do not add
-  more illustrations or photos.
+- **The port only in the hero and the closing footer** (`components/home/fx-media.tsx`, media in
+  `public/hero/`). Hero dissolves at the bottom, footer at the top. Everything else is designed in
+  code. Do not add more illustrations or photos.
+- **Logo**: always the real Aksum wordmark, never the name set in the serif. Footer credit is
+  "Made by" + the algoreto logo in a pill.
 - **Type**: Hedvig Letters Serif for titles (two tones: ink + grey half), Geist for text, Geist Mono
   uppercase for labels, buttons and navigation. Labels are written `[ LIKE THIS ]`.
 - **Colour**: paper `#F3F2EE`, ink `#151513`, muted `#55544F`, faint `#8B8A84`, lines `#C9C7BF`,
