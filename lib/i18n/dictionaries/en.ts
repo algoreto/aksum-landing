@@ -262,6 +262,7 @@ export const en = {
       cta: ["Ready to turn your knowledge", "into advantage?"],
     },
     madeBy: "Made by",
+    askLabel: "Ask Aksum",
   },
 
   // ─── Shared subpage chrome ─────────────────────────────────────────────────

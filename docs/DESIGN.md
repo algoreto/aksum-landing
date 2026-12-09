@@ -25,10 +25,13 @@ pieces redrawn in code.
 - **Illustration colour**: inside illustrations only, each entity type has its own muted colour (person
   ochre `#C08A35`, company green `#1E5A45`, organization slate `#5B6FA8`, project clay `#C66B44`,
   country teal `#3E8E8A`, event plum `#8A5FA0`). The rest of the page keeps the single green accent.
-- **The map** ("How it works"): one entity of each type on a ring around Aksum, a typed card per entity,
-  a verb on every relation, and four clickable steps (capture, connect, retrieve, activate) that play
-  on a loop while in view. Names and verbs come from the product's demo graph. Motion stops with
-  `prefers-reduced-motion`.
+- **The map** ("How it works"): one entity of each type on a ring around Aksum, a typed card per entity
+  and a verb on every relation. It tells one story, once, when it scrolls into view
+  (`lib/iso-map-engine.ts`): the interview transcript is read, its entities fly out and land, the
+  relations draw, a question types itself, the answer lights up and becomes a brief. Then it rests and
+  offers three questions the visitor can ask. Steps are clickable and show a rule that fills while they
+  play. Names and verbs come from the product's demo graph. With `prefers-reduced-motion` the full map
+  is shown still. The SVG is memoised because the engine mutates it; never let React re-render it.
 - **Copy** lives in `lib/i18n/dictionaries/{en,es}.ts`. Reuse it; do not invent client facts.
 - **Footer**: legal links, "Made by algoreto" and the oversized serif wordmark.
 

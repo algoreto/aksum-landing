@@ -260,6 +260,7 @@ export const es: Dictionary = {
       cta: ["¿Listo para convertir tu conocimiento", "en ventaja?"],
     },
     madeBy: "Made by",
+    askLabel: "Pregunta a Aksum",
   },
 
   // ─── Cabecera de subpáginas compartida ─────────────────────────────────────
