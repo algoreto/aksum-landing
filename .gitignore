@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # typescript / IDE
 *.tsbuildinfo
+
+# temporary hero lab media (downloaded locally, never committed)
+public/lab/
