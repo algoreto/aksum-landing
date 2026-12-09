@@ -25,10 +25,12 @@ export function Pillars() {
             return (
               <Reveal key={item.title} delay={i * 0.08}>
                 <article className="flex h-full flex-col gap-5">
-                  <div className="flex aspect-[4/3] items-center justify-center rounded-[8px] border border-[var(--mkt-border-strong)] bg-[var(--mkt-band-alt)]">
+                  <div className="overflow-hidden rounded-[8px] border border-[var(--mkt-border-strong)] bg-[var(--mkt-band-alt)]">
                     <svg
                       viewBox="-165 -128 330 244"
-                      className="iso-scene h-full w-full"
+                      width={330}
+                      height={244}
+                      className="iso-scene block h-auto w-full max-w-full"
                       role="img"
                       aria-label={t.home.pillarLabels[i]}
                       dangerouslySetInnerHTML={{ __html: GLYPHS[i] }}

@@ -29,7 +29,8 @@ const MapSvg = memo(function MapSvg({
   viewBox: string
   className: string
 }) {
-  return <svg ref={svgRef} viewBox={viewBox} className={className} aria-hidden dangerouslySetInnerHTML={{ __html: scene.html }} />
+  const [, , vw, vh] = viewBox.split(" ").map(Number)
+  return <svg ref={svgRef} viewBox={viewBox} width={vw} height={vh} className={className} aria-hidden dangerouslySetInnerHTML={{ __html: scene.html }} />
 })
 
 export function SystemScene() {
@@ -108,8 +109,8 @@ export function SystemScene() {
 
         <div ref={wrap} className="flex flex-col gap-6">
           <div role="img" aria-label={phases.map((p) => p.label).join(", ")}>
-            <MapSvg svgRef={full} scene={MAP_FULL} viewBox="-538 -367 1108 705" className="iso-scene iso-map hidden h-auto w-full md:block" />
-            <MapSvg svgRef={bare} scene={MAP_BARE} viewBox="-372 -262 744 500" className="iso-scene iso-map block h-auto w-full md:hidden" />
+            <MapSvg svgRef={full} scene={MAP_FULL} viewBox="-538 -367 1108 705" className="iso-scene iso-map hidden h-auto w-full max-w-full md:block" />
+            <MapSvg svgRef={bare} scene={MAP_BARE} viewBox="-372 -262 744 500" className="iso-scene iso-map block h-auto w-full max-w-full md:hidden" />
           </div>
 
           <div className="flex flex-col gap-4 md:hidden">

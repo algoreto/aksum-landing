@@ -9,7 +9,7 @@ import { Closing } from "@/components/home/closing"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[var(--mkt-bg)] text-[var(--mkt-text)]">
+    <main className="min-h-screen overflow-x-clip bg-[var(--mkt-bg)] text-[var(--mkt-text)]">
       <Header />
       <Hero />
       <Integrations />
