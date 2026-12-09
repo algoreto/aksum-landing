@@ -1,9 +1,9 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { useT } from "@/lib/i18n/locale-context"
+import { FxMedia } from "./fx-media"
 
 export function Hero() {
   const t = useT()
@@ -17,26 +17,22 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[max(100svh,640px)] flex-col justify-between overflow-hidden bg-[#2b3038] text-white"
+      className="relative flex min-h-[max(100svh,640px)] flex-col justify-between overflow-hidden bg-[var(--mkt-bg)] text-white"
     >
-      <Image
-        src="/highlands-hero.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[50%_60%]"
-      />
+      <FxMedia src="/hero/port.mp4" poster="/hero/port.png" fx="dissolve" edge="bottom" still={!!reduce} />
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(14,18,22,0.55) 0%, rgba(14,18,22,0.28) 45%, rgba(14,18,22,0) 75%)",
+            "linear-gradient(180deg, rgba(14,18,22,0.6) 0%, rgba(14,18,22,0.32) 45%, rgba(14,18,22,0) 72%)",
         }}
       />
 
-      <div className="relative flex flex-1 flex-col items-center justify-center gap-7 px-4 pb-16 pt-32 text-center sm:px-10">
+      <div className="relative flex flex-1 flex-col items-center justify-center gap-7 px-4 pb-28 pt-32 text-center sm:px-10">
+        <motion.span {...rise(0)} className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">
+          [ {t.hero.badge} ]
+        </motion.span>
         <motion.h1
           {...rise(0.05)}
           className="max-w-[1080px] text-balance font-serif text-[clamp(42px,6.3vw,92px)] font-normal leading-[1.02] tracking-[-0.025em]"
@@ -59,9 +55,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <div className="relative flex flex-wrap justify-between gap-3 px-4 pb-6 font-mono text-[12px] font-medium uppercase tracking-[0.08em] [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] sm:px-6 lg:px-10">
-        <span>[ {t.hero.badge} ]</span>
-      </div>
     </section>
   )
 }

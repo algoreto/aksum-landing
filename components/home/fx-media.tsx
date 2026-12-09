@@ -1,6 +1,6 @@
 "use client"
 
-// Temporary (hero lab): the port video with an optional effect drawn on a canvas.
+// The port video with an optional effect drawn on a canvas.
 
 import { useEffect, useRef } from "react"
 
