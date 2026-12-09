@@ -7,6 +7,7 @@ import Link from "next/link"
 import { memo, useState, type CSSProperties, type ReactNode } from "react"
 import { useT } from "@/lib/i18n/locale-context"
 import { buildCity, CITY_MOTION } from "@/lib/iso-city"
+import { FxMedia, type Edge, type Fx } from "./fx-media"
 import "./lab.css"
 
 const CITY = buildCity()
@@ -22,19 +23,13 @@ const CitySvg = memo(function CitySvg({ className }: { className?: string }) {
 })
 
 type Variant = { id: string; label: string; video?: boolean; pos?: string }
-const B: Variant[] = [
-  { id: "b-port-painting", label: "Puerto, pintado", video: true },
-  { id: "b-port-photo", label: "Puerto, foto", video: true },
-  { id: "b-bay", label: "Bahía, pintado", video: true },
-  { id: "b-gulf", label: "Golfo, pintado" },
-]
 const C: Variant[] = [
   { id: "c-desk-painting", label: "Mesa, pintada", video: true },
   { id: "c-desk-photo", label: "Mesa, foto cenital" },
 ]
 const OPTIONS = [
   { id: "A", name: "Ciudad isométrica" },
-  { id: "B", name: "Sobre el terreno" },
+  { id: "B", name: "Puerto pintado" },
   { id: "C", name: "Mesa de redacción" },
   { id: "D", name: "Portada de revista" },
 ] as const
@@ -97,6 +92,130 @@ function MediaHero({ variants, align }: { variants: Variant[]; align: "center" |
         </span>
       </div>
     </section>
+  )
+}
+
+const FXS: { id: Fx; label: string }[] = [
+  { id: "none", label: "Normal" },
+  { id: "dissolve", label: "Se deshace en píxeles" },
+  { id: "pixel", label: "Píxel entero" },
+  { id: "dots", label: "Trama de puntos" },
+  { id: "tint", label: "Tinta verde" },
+]
+type Layout = "full" | "band" | "strip" | "frame"
+const LAYOUTS: { id: Layout; label: string }[] = [
+  { id: "full", label: "A sangre" },
+  { id: "band", label: "Título arriba, banda abajo" },
+  { id: "strip", label: "Franja panorámica" },
+  { id: "frame", label: "Ventana con título dentro" },
+]
+
+function Chips<T extends string>({ label, items, value, onChange }: { label: string; items: { id: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className={`${mono} w-[92px] text-white/60`}>{label}</span>
+      {items.map((x) => (
+        <button key={x.id} onClick={() => onChange(x.id)} className={`rounded-full px-3 py-1 ${mono} text-[11px] ${value === x.id ? "bg-[#EDBE72] text-[#151513]" : "border border-white/30"}`}>
+          {x.label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function PortLab() {
+  const t = useT()
+  const [fx, setFx] = useState<Fx>("dissolve")
+  const [layout, setLayout] = useState<Layout>("band")
+  const [still, setStill] = useState(false)
+  const media = (edge: Edge) => <FxMedia src="/lab/b-port-painting.mp4" poster="/lab/b-port-painting.png" fx={fx} edge={edge} still={still} />
+  // On the dot screen the picture is paper and ink, so text over it goes dark.
+  const light = fx !== "dots"
+  const title = (cls: string, grey: string) => (
+    <h1 className={`text-balance font-serif font-normal leading-[1.02] tracking-[-0.025em] ${cls}`}>
+      {t.hero.title}, <span className={grey}>{t.hero.accentLine}</span>
+    </h1>
+  )
+  const badge = <span className={mono}>[ {t.hero.badge} ]</span>
+  let hero: ReactNode
+  if (layout === "full")
+    hero = (
+      <section className="relative flex min-h-[max(calc(100svh-120px),640px)] flex-col justify-between overflow-hidden bg-[#F3F2EE]">
+        {media("bottom")}
+        {light && <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(14,18,22,.6) 0%, rgba(14,18,22,.32) 45%, rgba(14,18,22,0) 72%)" }} />}
+        <div className={light ? "text-white" : "text-[#151513]"}>
+          <Nav dark={!light} />
+        </div>
+        <div className={`relative z-10 flex flex-1 flex-col items-center justify-center gap-7 px-4 pb-24 pt-10 text-center ${light ? "text-white" : "text-[#151513]"}`}>
+          {title("max-w-[1080px] text-[clamp(42px,6.3vw,92px)]", light ? "text-white/65" : "text-[#151513]/50")}
+          <p className={`max-w-[600px] text-pretty text-[17px] leading-[1.5] ${light ? "text-white/90" : "rounded bg-[#F3F2EE]/85 px-3 py-1"}`}>{t.hero.subheadline}</p>
+          <Cta dark={!light} />
+        </div>
+      </section>
+    )
+  else if (layout === "band")
+    hero = (
+      <section className="relative flex min-h-[max(calc(100svh-120px),640px)] flex-col bg-[#F3F2EE] text-[#151513]">
+        <Nav dark />
+        <div className="flex flex-col items-center gap-6 px-4 pb-10 pt-12 text-center">
+          {title("max-w-[1000px] text-[clamp(38px,5.4vw,80px)]", "text-[#151513]/45")}
+          <p className="max-w-[600px] text-pretty text-[17px] leading-[1.5] text-[#151513]/75">{t.hero.subheadline}</p>
+          <Cta dark />
+        </div>
+        <div className="relative min-h-[300px] flex-1 text-white">
+          {media("top")}
+          <div className="absolute bottom-5 left-4 sm:left-6 lg:left-10">{light && badge}</div>
+        </div>
+      </section>
+    )
+  else if (layout === "strip")
+    hero = (
+      <section className="relative flex min-h-[max(calc(100svh-120px),640px)] flex-col bg-[#F3F2EE] text-[#151513]">
+        <Nav dark />
+        <div className="relative mt-6 h-[36svh] min-h-[220px]">{media("bottom")}</div>
+        <div className="grid flex-1 items-end gap-8 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[1.3fr_0.7fr] lg:px-10">
+          {title("max-w-[860px] text-[clamp(38px,5.6vw,84px)]", "text-[#151513]/45")}
+          <div className="flex flex-col items-start gap-6">
+            {badge}
+            <p className="max-w-[440px] text-pretty text-[17px] leading-[1.5] text-[#151513]/75">{t.hero.subheadline}</p>
+            <Cta dark />
+          </div>
+        </div>
+      </section>
+    )
+  else
+    hero = (
+      <section className="relative flex min-h-[max(calc(100svh-120px),640px)] flex-col bg-[#F3F2EE] text-[#151513]">
+        <Nav dark />
+        <div className={`relative mx-3 mb-3 mt-5 flex flex-1 flex-col justify-end overflow-hidden rounded-[10px] sm:mx-4 sm:mb-4 ${light ? "text-white" : "text-[#151513]"}`}>
+          {media("top")}
+          {light && <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(0deg, rgba(14,18,22,.72) 0%, rgba(14,18,22,.3) 42%, rgba(14,18,22,0) 65%)" }} />}
+          <div className="relative z-10 grid items-end gap-6 p-6 lg:grid-cols-[1.3fr_0.7fr] lg:p-10">
+            {title("max-w-[820px] text-[clamp(36px,5vw,76px)]", light ? "text-white/65" : "text-[#151513]/50")}
+            <div className="flex flex-col items-start gap-5">
+              <p className={`max-w-[420px] text-pretty text-[16px] leading-[1.5] ${light ? "text-white/90" : "rounded bg-[#F3F2EE]/85 px-3 py-1"}`}>{t.hero.subheadline}</p>
+              <Cta dark={!light} />
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  return (
+    <>
+      <div className="sticky top-[46px] z-40 flex flex-col gap-1.5 border-t border-white/10 bg-[#151513] px-4 py-2 text-white">
+        <Chips label="Efecto" items={FXS} value={fx} onChange={setFx} />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+          <Chips label="Proporción" items={LAYOUTS} value={layout} onChange={setLayout} />
+          <button onClick={() => setStill((x) => !x)} className={`rounded-full border border-white/30 px-3 py-1 ${mono} text-[11px]`}>
+            {still ? "Vídeo en pausa" : "Vídeo en marcha"}
+          </button>
+        </div>
+      </div>
+      {hero}
+      <div className="bg-[#F3F2EE] px-4 py-16 text-[#151513] sm:px-6 lg:px-10">
+        <p className={`${mono} text-[#151513]/50`}>[ aquí sigue la página: banda de herramientas ]</p>
+      </div>
+    </>
   )
 }
 
@@ -167,10 +286,10 @@ function HeroD() {
 }
 
 export default function HeroLab() {
-  const [opt, setOpt] = useState<(typeof OPTIONS)[number]["id"]>("A")
+  const [opt, setOpt] = useState<(typeof OPTIONS)[number]["id"]>("B")
   let hero: ReactNode
   if (opt === "A") hero = <HeroA />
-  else if (opt === "B") hero = <MediaHero key="B" variants={B} align="center" />
+  else if (opt === "B") hero = <PortLab />
   else if (opt === "C") hero = <MediaHero key="C" variants={C} align="left" />
   else hero = <HeroD />
   return (
