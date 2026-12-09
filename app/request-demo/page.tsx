@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { Header } from "@/components/header"
 import { DemoForm } from "./demo-form"
 import { getServerT } from "@/lib/i18n/server"
@@ -68,38 +67,16 @@ export default async function RequestDemoPage() {
         </div>
       </div>
 
-      {/* ── Right column — image ───────────────────────────────────────────── */}
-      <div className="h-[56vw] w-full lg:sticky lg:top-0 lg:h-screen lg:w-1/2">
-        <div className="relative h-full w-full">
-          <Image
-            src="/book.png"
-            alt={r.sideCallout.imageAlt}
-            fill
-            className="object-cover object-center"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            priority
-          />
-
-          {/* Editorial statement — text remains white, sits over the photo */}
-          <div className="absolute bottom-0 left-0 right-0 px-8 pb-10 md:px-12 md:pb-12">
-            <div
-              aria-hidden="true"
-              className="mb-5 h-px w-8"
-              style={{ background: "rgba(255,255,255,0.18)" }}
-            />
-            <h2
-              className="mb-3 font-serif text-2xl font-normal leading-snug tracking-[-0.025em] md:text-3xl"
-              style={{ color: "rgba(255,255,255,0.92)" }}
-            >
-              {r.sideCallout.headline}
-            </h2>
-            <p
-              className="max-w-xs text-[13px] leading-relaxed tracking-[-0.011em] md:text-[14px]"
-              style={{ color: "rgba(255,255,255,0.48)" }}
-            >
-              {r.sideCallout.body}
-            </p>
-          </div>
+      {/* ── Right column — statement panel ─────────────────────────────────── */}
+      <div className="w-full bg-[var(--mkt-deep)] lg:sticky lg:top-0 lg:h-screen lg:w-1/2">
+        <div className="flex h-full min-h-[320px] flex-col justify-end px-8 pb-10 pt-16 md:px-12 md:pb-12">
+          <p className="mb-5 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-[#f3f2ee]/60">
+            [ {r.eyebrow} ]
+          </p>
+          <h2 className="mb-4 max-w-md font-serif text-[clamp(32px,3.6vw,52px)] font-normal leading-[1.05] tracking-[-0.02em] text-[#f3f2ee]">
+            {r.sideCallout.headline}
+          </h2>
+          <p className="max-w-sm text-[15px] leading-relaxed text-[#f3f2ee]/65">{r.sideCallout.body}</p>
         </div>
       </div>
     </main>

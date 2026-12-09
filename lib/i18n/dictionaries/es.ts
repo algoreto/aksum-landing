@@ -249,6 +249,19 @@ export const es: Dictionary = {
     },
   },
 
+  // ─── Homepage layout helpers (headline splits for the two-tone titles) ─────
+  home: {
+    pillarLabels: ["Captura", "Prepara", "Activa"],
+    split: {
+      pillars: ["Del conocimiento", "a la acción"],
+      system: ["Ve cómo", "todo se conecta"],
+      who: ["Para quién", "está pensado"],
+      faq: ["Preguntas", "frecuentes"],
+      cta: ["¿Listo para convertir tu conocimiento", "en ventaja?"],
+    },
+    madeBy: "Made by",
+  },
+
   // ─── Cabecera de subpáginas compartida ─────────────────────────────────────
   shared: {
     breadcrumb: {
