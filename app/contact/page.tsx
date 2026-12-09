@@ -24,16 +24,11 @@ export default async function ContactPage() {
           {/* Logo */}
           <Link href="/" className="mb-14 inline-flex items-center justify-center">
             <Image
-              src="/aksum.svg"
+              src="/aksum-black.png"
               alt="Aksum"
-              width={120}
-              height={30}
-              style={{
-                width: "auto",
-                height: "30px",
-                filter: "brightness(0) saturate(100%)",
-                opacity: 0.65,
-              }}
+              width={612}
+              height={137}
+              className="h-[26px] w-auto"
             />
           </Link>
 

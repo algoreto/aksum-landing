@@ -4,25 +4,24 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Marketing landing surface tokens */
-  --mkt-bg: #ffffff;
-  --mkt-band: #f0f4f8;
-  --mkt-band-alt: #f7f5f2;
-  --mkt-hero-band: #9096DA;
-  --mkt-hero-accent: #4d4878;
-  --mkt-accent: #3b5bdb;
-  --mkt-accent-hover: #2f4bc4;
-  --mkt-text: #1a1a2e;
-  --mkt-text-muted: #6b7280;
-  --mkt-border: rgba(26, 26, 46, 0.08);
-  --mkt-border-strong: rgba(26, 26, 46, 0.14);
-  --mkt-cta-band: #e8e7f2;
+  /* Marketing landing surface tokens ("Highlands" identity) */
+  --mkt-bg: #f3f2ee;
+  --mkt-band: #e9e6dc;
+  --mkt-band-alt: #f7f6f1;
+  --mkt-accent: #1e5a45;
+  --mkt-accent-hover: #174838;
+  --mkt-deep: #0f2a24;
+  --mkt-text: #151513;
+  --mkt-text-muted: #55544f;
+  --mkt-text-faint: #8b8a84;
+  --mkt-border: rgba(21, 21, 19, 0.1);
+  --mkt-border-strong: #c9c7bf;
 
   /* Homepage horizontal grid — gutters match hero content padding (px-6 … xl:px-24) */
   --mkt-page-gutter: 1.5rem;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.175 0.03 264);
+  --background: #f3f2ee;
+  --foreground: #151513;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.175 0.03 264);
   --popover: oklch(1 0 0);
@@ -37,9 +36,9 @@
   --accent-foreground: oklch(0.175 0.03 264);
   --destructive: oklch(0.63 0.21 25);
   --destructive-foreground: oklch(0.63 0.21 25);
-  --border: oklch(0.915 0.008 264);
-  --input: oklch(0.915 0.008 264);
-  --ring: oklch(0.35 0.04 264);
+  --border: #c9c7bf;
+  --input: #c9c7bf;
+  --ring: #1e5a45;
   --chart-1: oklch(0.70 0.16 264);
   --chart-2: oklch(0.75 0.14 200);
   --chart-3: oklch(0.68 0.12 230);
@@ -92,9 +91,9 @@
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
-  --font-serif: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-serif: var(--font-hedvig), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -133,66 +132,85 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-@keyframes badge-orbit {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
+/* Code-drawn isometric illustrations. Transforms are in SVG user units. */
+.iso-scene { --ink: #151513; stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
+.iso-scene * { vector-effect: non-scaling-stroke; }
+.iso-scene text { stroke: none; }
+.iso-scene .route { fill: none; stroke-width: 1.2; stroke-dasharray: 1 6; animation: iso-flow 1.1s linear infinite; }
+.iso-scene .route.thin { opacity: 0.45; }
+.iso-scene .pk { fill: #1E5A45; stroke: none; }
+.iso-scene .ring { stroke-dasharray: 1 6; opacity: 0.3; }
+.iso-scene .relp { fill: none; stroke: #151513; stroke-width: 1.5; vector-effect: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.75s ease, stroke 0.5s, stroke-width 0.5s; }
+.iso-scene .pill rect { fill: #F8F7F3; stroke: #151513; transition: fill 0.5s; }
+.iso-scene .pill text { font: 500 9.5px var(--font-geist-mono), monospace; fill: #151513; }
+.iso-scene .leader { fill: none; stroke-dasharray: 1 4; opacity: 0.7; }
+.iso-scene .bg { fill: #fff; stroke: #C9C7BF; filter: drop-shadow(0 8px 14px rgb(21 21 19 / 0.09)); }
+.iso-scene .ty, .iso-scene .lab { font: 500 9.5px var(--font-geist-mono), monospace; letter-spacing: 0.1em; }
+.iso-scene .lab { fill: #8B8A84; }
+.iso-scene .val { font: 500 13px var(--font-geist), sans-serif; fill: #151513; }
+.iso-scene .meta { font: 400 10.5px var(--font-geist), sans-serif; fill: #8B8A84; }
+.iso-scene .k { font: 500 10px var(--font-geist-mono), monospace; fill: #B8843A; }
+.iso-scene .m { font-weight: 600; }
+.iso-scene .wv { transform-box: fill-box; transform-origin: center; animation: iso-wave 1.1s ease-in-out infinite alternate; }
+.iso-scene .pulse { transform-box: fill-box; transform-origin: center; animation: iso-pulse 3s ease-out infinite; }
+.iso-scene .bob { animation: iso-bob 4.5s ease-in-out infinite; }
 
-/* Integrations marquee — translates the full track by exactly -50%, which
-   lines the second (duplicated) copy of the logo set up with where the first
-   started. The result is a perfectly seamless loop. Keep the duration high
-   (>40s) so the motion reads as ambient drift, not a ticker. */
-@keyframes sv-marquee {
-  from { transform: translate3d(0, 0, 0); }
-  to   { transform: translate3d(-50%, 0, 0); }
-}
+/* The map's choreography (lib/iso-map-engine.ts) toggles on / dim / hot. */
+.iso-map .node { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+.iso-map .node.on { opacity: 1; transform: none; }
+.iso-map .node.on.dim { opacity: 0.22; }
+.iso-map .ecard.node { transform: translateY(8px) scale(0.96); transform-box: fill-box; transform-origin: center; transition-delay: 0.18s; }
+.iso-map .ecard.node.on { transform: none; }
+.iso-map .spoke { opacity: 0; transition: opacity 0.6s ease 0.3s; }
+.iso-map .spoke.on { opacity: 1; }
+.iso-map .spoke.on.dim { opacity: 0.12; }
+.iso-map .rel { opacity: 0; transition: opacity 0.35s ease; }
+.iso-map .rel.on { opacity: 1; }
+.iso-map .rel.on.dim { opacity: 0.13; }
+.iso-map .rel.on .relp { stroke-dashoffset: 0; }
+.iso-map .pill { transition: opacity 0.4s ease 0.45s; }
+.iso-map .rel.hot .relp { stroke: #B8843A; stroke-width: 2.6; }
+.iso-map .pill.hot rect { fill: #EDBE72; }
+.iso-map .tok { stroke: #fff; stroke-width: 1.5; filter: drop-shadow(0 3px 4px rgb(21 21 19 / 0.25)); }
+.iso-map .ping { fill: none; stroke: #B8843A; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.iso-map .ping.go { animation: iso-ping 1.3s ease-out; }
+.iso-map .b { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.iso-map .b.on { opacity: 1; transform: none; }
+.iso-map .b .row { opacity: 0; transition: opacity 0.5s ease; }
+.iso-map .b .row.on { opacity: 1; }
+.iso-map .b.light .val { font-weight: 400; }
+.iso-map .b.dark .bg { fill: #0F2A24; stroke: #0F2A24; }
+.iso-map .b.dark .val { fill: #F3F2EE; }
+.iso-map .b.dark .lab { fill: #8FB5A6; }
+.iso-map .b.dark .k { fill: #EDBE72; }
+.iso-map .b.dark .leader { stroke: #0F2A24; }
 
-/* Caret blink — used inside the simulated copilot input box to make the
-   field feel like a real text-entry surface. The opacity flips hard at
-   the 50% mark (no interpolation) so the bar reads as a true text cursor
-   rather than a soft pulse. Cycle duration sits around the natural macOS
-   caret rhythm (~1s). */
-@keyframes sv-caret-blink {
-  0%, 49.9%   { opacity: 1; }
-  50%, 99.9%  { opacity: 0; }
-  100%        { opacity: 1; }
-}
+/* Step buttons under the map: a rule that fills while the step plays. */
+.iso-step { position: relative; }
+.iso-step::before, .iso-step::after { content: ""; position: absolute; left: 0; top: 0; height: 2px; right: 10px; background: var(--mkt-border-strong); }
+.iso-step::after { right: auto; width: 0; background: var(--mkt-accent); }
+.iso-step[data-state="done"]::after { width: calc(100% - 10px); }
+.iso-step[data-state="playing"]::after { animation: iso-fill var(--dur, 5s) linear forwards; }
 
-@keyframes kg-edge-particle {
-  from { offset-distance: 0%; }
-  to   { offset-distance: 100%; }
-}
+@keyframes iso-fill { from { width: 0; } to { width: calc(100% - 10px); } }
+@keyframes iso-ping { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(6); opacity: 0; } }
+@keyframes iso-flow { to { stroke-dashoffset: -7; } }
+@keyframes iso-wave { from { transform: scaleY(0.35); } to { transform: scaleY(1.15); } }
+@keyframes iso-pulse { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.8); opacity: 0; } }
+@keyframes iso-bob { 50% { transform: translateY(-6px); } }
 
-/* React Flow — knowledge graph section overrides */
-.react-flow {
-  background: transparent !important;
-}
-.react-flow__panel,
-.react-flow__attribution {
-  display: none !important;
-}
-
-.hero-knowledge-graph .react-flow {
-  background: transparent !important;
-}
-.hero-knowledge-graph .react-flow__panel,
-.hero-knowledge-graph .react-flow__attribution {
-  display: none !important;
-}
-.hero-knowledge-graph .react-flow__nodes,
-.hero-knowledge-graph .react-flow__node {
-  pointer-events: none !important;
-}
-.hero-knowledge-graph .react-flow__edges {
-  pointer-events: all !important;
-}
-.hero-knowledge-graph .react-flow__edge-interaction {
-  stroke-width: 22px;
+@media (prefers-reduced-motion: reduce) {
+  .iso-scene * { animation: none !important; transition: none !important; }
+  .iso-step::after { animation: none !important; }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+  ::selection {
+    background: #1e5a45;
+    color: #f3f2ee;
   }
   * {
     @apply border-border outline-ring/50;

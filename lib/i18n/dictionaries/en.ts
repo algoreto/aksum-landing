@@ -251,6 +251,20 @@ export const en = {
     },
   },
 
+  // ─── Homepage layout helpers (headline splits for the two-tone titles) ─────
+  home: {
+    pillarLabels: ["Capture", "Prepare", "Activate"],
+    split: {
+      pillars: ["From knowledge", "to action"],
+      system: ["See how", "everything connects"],
+      who: ["Who it's", "built for"],
+      faq: ["Common", "questions"],
+      cta: ["Ready to turn your knowledge", "into advantage?"],
+    },
+    madeBy: "Made by",
+    askLabel: "Ask Aksum",
+  },
+
   // ─── Shared subpage chrome ─────────────────────────────────────────────────
   // Strings that repeat across multiple subpages (back links, CTA strips, etc.)
   // live here so we translate them once.
