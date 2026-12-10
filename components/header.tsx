@@ -1,12 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useLocale, useT } from "@/lib/i18n/locale-context"
 import type { Locale } from "@/lib/i18n/config"
 import { cn } from "@/lib/utils"
+import { AnimatedLogo } from "./animated-logo"
 
 const LOCALES: ReadonlyArray<{ code: Locale; label: string; aria: string }> = [
   { code: "en", label: "EN", aria: "Switch to English" },
@@ -64,14 +64,7 @@ export function Header() {
       >
         <div className="flex items-center justify-between gap-4 py-2.5 pl-5 pr-2.5">
           <Link href="/" aria-label="Aksum" className="flex shrink-0 items-center">
-            <Image
-              src={dark ? "/aksum-white.png" : "/aksum-black.png"}
-              alt="Aksum"
-              width={612}
-              height={137}
-              priority
-              className="h-[18px] w-auto"
-            />
+            <AnimatedLogo dark={dark} className="h-[20px]" />
           </Link>
 
           <nav className="hidden items-center gap-8 font-mono text-[12px] font-medium uppercase tracking-[0.08em] lg:flex">
