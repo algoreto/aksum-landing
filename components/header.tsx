@@ -7,6 +7,7 @@ import { useLocale, useT } from "@/lib/i18n/locale-context"
 import type { Locale } from "@/lib/i18n/config"
 import { cn } from "@/lib/utils"
 import { AnimatedLogo } from "./animated-logo"
+import { PixelButton } from "./pixels"
 
 const LOCALES: ReadonlyArray<{ code: Locale; label: string; aria: string }> = [
   { code: "en", label: "EN", aria: "Switch to English" },
@@ -95,15 +96,16 @@ export function Header() {
                 </span>
               ))}
             </div>
-            <Link
+            <PixelButton
               href="/request-demo"
+              hoverText="#fff"
               className={cn(
-                "inline-flex min-h-10 items-center rounded-[5px] px-4 transition-colors duration-500 hover:opacity-85",
+                "min-h-10 rounded-[5px] px-4 transition-colors duration-500",
                 dark ? "bg-white text-[var(--mkt-text)]" : "bg-[var(--mkt-text)] text-[var(--mkt-bg)]",
               )}
             >
               {t.header.cta}
-            </Link>
+            </PixelButton>
             <button
               type="button"
               className="inline-flex min-h-10 items-center px-3 uppercase tracking-[0.08em] lg:hidden"

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useReducedMotion } from "framer-motion"
 import { AlgoretoLogo } from "@/components/algoreto-logo"
 import { useT } from "@/lib/i18n/locale-context"
+import { PixelButton } from "@/components/pixels"
 import { FxMedia } from "./fx-media"
 import { GUTTER } from "./primitives"
 
@@ -70,12 +71,13 @@ export function Closing() {
         <h2 className="max-w-[900px] text-balance font-serif text-[clamp(36px,5vw,76px)] font-normal leading-[1.03] tracking-[-0.02em]">
           {lead} <span className="text-white/70">{accent}</span>
         </h2>
-        <Link
+        <PixelButton
           href="/request-demo"
-          className="inline-flex min-h-12 items-center rounded-[5px] bg-white px-6 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--mkt-text)] transition-opacity hover:opacity-85"
+          hoverText="#fff"
+          className="min-h-12 rounded-[5px] bg-white px-6 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--mkt-text)]"
         >
           {t.ctaFooter.cta}
-        </Link>
+        </PixelButton>
       </div>
       <div className={`relative pb-6 pt-16 ${GUTTER}`}>
         <SiteFooter onDark />

@@ -47,8 +47,9 @@ export function Pillars() {
                     {item.bullets.map((b) => (
                       <li
                         key={b}
-                        className="border-t border-[var(--mkt-border-strong)] py-2.5 font-mono text-[12px] font-medium uppercase tracking-[0.06em]"
+                        className="flex items-center gap-3 border-t border-[var(--mkt-border-strong)] py-2.5 font-mono text-[12px] font-medium uppercase tracking-[0.06em]"
                       >
+                        <i aria-hidden="true" className="block size-[7px] shrink-0 bg-[var(--mkt-accent)]" />
                         {b}
                       </li>
                     ))}
