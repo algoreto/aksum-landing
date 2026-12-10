@@ -15,6 +15,10 @@ The squares are the signature: picture turning into data. Reuse them, sparingly,
   code. Do not add more illustrations or photos.
 - **Logo**: always the real Aksum wordmark, never the name set in the serif. Footer credit is
   "Made by" + the algoreto logo in a pill.
+- **The squares** (`components/pixels.tsx`): the signature, used in five places and no more: the hero and
+  footer edges, the edges of the "How it works" band (`PixelEdge`), button fills on hover (`PixelButton`),
+  the cursor trail on the hero (`PixelTrail`, mouse only), the header logo (`components/animated-logo.tsx`)
+  and small markers (`PixelCount`, list bullets). All off with `prefers-reduced-motion`.
 - **Type**: Hedvig Letters Serif for titles (two tones: ink + grey half), Geist for text, Geist Mono
   uppercase for labels, buttons and navigation. Labels are written `[ LIKE THIS ]`.
 - **Colour**: paper `#F3F2EE`, ink `#151513`, muted `#55544F`, faint `#8B8A84`, lines `#C9C7BF`,

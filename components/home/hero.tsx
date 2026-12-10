@@ -1,8 +1,8 @@
 "use client"
 
-import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
 import { useT } from "@/lib/i18n/locale-context"
+import { PixelButton, PixelTrail } from "@/components/pixels"
 import { FxMedia } from "./fx-media"
 
 export function Hero() {
@@ -29,6 +29,8 @@ export function Hero() {
         }}
       />
 
+      <PixelTrail targetId="hero" />
+
       <div className="relative flex flex-1 flex-col items-center justify-center gap-7 px-4 pb-28 pt-32 text-center sm:px-10">
         <motion.span {...rise(0)} className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] [text-shadow:0_1px_10px_rgba(0,0,0,0.5)]">
           [ {t.hero.badge} ]
@@ -46,12 +48,13 @@ export function Hero() {
           {t.hero.subheadline}
         </motion.p>
         <motion.div {...rise(0.32)}>
-          <Link
+          <PixelButton
             href="/request-demo"
-            className="inline-flex min-h-12 items-center rounded-[5px] bg-white px-6 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--mkt-text)] transition-opacity hover:opacity-85"
+            hoverText="#fff"
+            className="min-h-12 rounded-[5px] bg-white px-6 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-[var(--mkt-text)]"
           >
             {t.hero.primaryCta}
-          </Link>
+          </PixelButton>
         </motion.div>
       </div>
 

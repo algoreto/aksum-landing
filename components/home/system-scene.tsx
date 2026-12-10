@@ -7,6 +7,7 @@ import { QUESTIONS, STEP_MS, attachMap, type Panel } from "@/lib/iso-map-engine"
 import { useT } from "@/lib/i18n/locale-context"
 import { cn } from "@/lib/utils"
 import { Eyebrow, GUTTER, Reveal, SHELL, SplitTitle } from "./primitives"
+import { PixelCount, PixelEdge } from "@/components/pixels"
 
 // Desktop shows the full map with its cards and the bubble above the hub.
 // Phones get the plate alone (the cards would be unreadable): the entity types
@@ -95,7 +96,9 @@ export function SystemScene() {
   }, [inView, reduce, play])
 
   return (
-    <section id="how" className={`scroll-mt-24 bg-[var(--mkt-band)] py-[clamp(72px,9vw,120px)] ${GUTTER}`}>
+    <section id="how" className={`relative scroll-mt-24 bg-[var(--mkt-band)] py-[clamp(72px,9vw,120px)] ${GUTTER}`}>
+      <PixelEdge side="top" color="var(--mkt-band)" seed={1} />
+      <PixelEdge side="bottom" color="var(--mkt-band)" seed={2} />
       <div className={`${SHELL} flex flex-col gap-10`}>
         <Reveal className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
           <div className="flex flex-col gap-5">
@@ -169,8 +172,8 @@ export function SystemScene() {
                   data-state={step === null || i > step ? "todo" : i < step || !playing ? "done" : "playing"}
                   style={{ ["--dur" as string]: `${STEP_MS[i]}ms` }}
                 >
-                  <span className="flex items-baseline gap-2.5 text-[17px] font-medium">
-                    <span className="font-mono text-[12px] tracking-[0.08em] text-[var(--mkt-accent)]">0{i + 1}</span>
+                  <span className="flex flex-col gap-2 text-[17px] font-medium">
+                    <PixelCount n={i + 1} total={phases.length} />
                     {phase.label}
                   </span>
                   <span className="text-[14px] leading-[1.5] text-[var(--mkt-text-muted)]">{phase.description}</span>
